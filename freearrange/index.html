@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>freearrange</title>
+<link rel="icon" href="data:,">
+  <script type="module" crossorigin src="/freearrange/assets/index-fOmlmOim.js"></script>
+  <link rel="stylesheet" crossorigin href="/freearrange/assets/index-CN21Dbvp.css">
+</head>
+<body class="blank">
+<header>
+  <button id="play" aria-label="Play" title="Play or stop (P)">Play</button>
+  <button id="rec" title="Start or stop recording (Space)">Record</button>
+  <button id="auto" aria-pressed="false" title="Start a new recording whenever sound comes in, and end it after 4 seconds of quiet (A)">Auto record</button>
+  <label title="How loud a sound has to be to start a recording. The bar shows what the mic hears.">Starts at <input id="threshold" type="range" min="-60" max="0" step="1"></label>
+  <output id="clock">0:00.0</output>
+  <label>BPM <input id="bpm" inputmode="decimal" placeholder="–" autocomplete="off"></label>
+  <label>Time <select id="sig"><option value="2">2/4</option><option value="3">3/4</option><option value="4" selected>4/4</option><option value="5">5/4</option><option value="7">7/4</option></select></label>
+  <button id="snap" aria-pressed="true" title="Line clips up with each other and with the beats inside them (G). Hold ⌘ while dragging to do the opposite.">Snap</button>
+  <button id="fit" title="Show everything on the canvas (F)">Show all</button>
+  <span class="gap"></span>
+  <span id="actions" hidden>
+    <button id="cut" title="Cut at the playhead (S), or double-click a clip where you want the cut">Cut</button>
+    <button id="dup" title="Repeat right after (D)">Duplicate</button>
+    <button id="match" title="Follow the project tempo, or play as recorded (M)">Match tempo</button>
+    <button id="mute" title="Silence this clip (X)">Mute</button>
+    <button id="del" title="Remove (Delete)">Remove</button>
+  </span>
+  <button id="open">Open recording</button>
+  <input id="file" type="file" accept="audio/*,.m4a,.wav,.mp3,.aif,.aiff,.flac,.ogg,.caf" multiple hidden>
+</header>
+<div id="notice" role="status" hidden></div>
+<main id="canvas">
+  <div id="world"><div id="loops"></div><div id="items"></div><div id="ghost" hidden></div><div id="guide" hidden></div></div>
+  <div id="head"></div>
+  <p id="hint"></p>
+</main>
+<section id="tray" aria-label="Clips"><div id="piles"></div></section>
+<div id="divider" role="separator" aria-orientation="horizontal" aria-label="Clip view height" tabindex="0"></div>
+<div id="empty"><p id="invite">Press space to record, or drop a recording here</p><div><button id="rec2">Record</button> <button id="open2">Open recording</button></div></div>
+</body>
+</html>
