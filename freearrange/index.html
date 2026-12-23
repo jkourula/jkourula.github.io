@@ -5,28 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>freearrange</title>
 <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="/freearrange/assets/index-fOmlmOim.js"></script>
-  <link rel="stylesheet" crossorigin href="/freearrange/assets/index-CN21Dbvp.css">
+  <script type="module" crossorigin src="/freearrange/assets/index-PGAZ4yXC.js"></script>
+  <link rel="stylesheet" crossorigin href="/freearrange/assets/index-D4deNIGr.css">
 </head>
 <body class="blank">
 <header>
-  <button id="play" aria-label="Play" title="Play or stop (P)">Play</button>
-  <button id="rec" title="Start or stop recording (Space)">Record</button>
+  <button id="rec" title="Start or stop recording (Space)"><i></i><span>Record</span></button>
+  <button id="play" aria-label="Play" title="Play or stop (P)"></button>
+  <output id="clock">0:00.0</output>
+  <span class="rule"></span>
   <button id="auto" aria-pressed="false" title="Start a new recording whenever sound comes in, and end it after 4 seconds of quiet (A)">Auto record</button>
   <label title="How loud a sound has to be to start a recording. The bar shows what the mic hears.">Starts at <input id="threshold" type="range" min="-60" max="0" step="1"></label>
-  <output id="clock">0:00.0</output>
+  <span class="rule"></span>
   <label>BPM <input id="bpm" inputmode="decimal" placeholder="–" autocomplete="off"></label>
   <label>Time <select id="sig"><option value="2">2/4</option><option value="3">3/4</option><option value="4" selected>4/4</option><option value="5">5/4</option><option value="7">7/4</option></select></label>
+  <span class="gap"></span>
   <button id="snap" aria-pressed="true" title="Line clips up with each other and with the beats inside them (G). Hold ⌘ while dragging to do the opposite.">Snap</button>
   <button id="fit" title="Show everything on the canvas (F)">Show all</button>
-  <span class="gap"></span>
-  <span id="actions" hidden>
-    <button id="cut" title="Cut at the playhead (S), or double-click a clip where you want the cut">Cut</button>
-    <button id="dup" title="Repeat right after (D)">Duplicate</button>
-    <button id="match" title="Follow the project tempo, or play as recorded (M)">Match tempo</button>
-    <button id="mute" title="Silence this clip (X)">Mute</button>
-    <button id="del" title="Remove (Delete)">Remove</button>
-  </span>
   <button id="open">Open recording</button>
   <input id="file" type="file" accept="audio/*,.m4a,.wav,.mp3,.aif,.aiff,.flac,.ogg,.caf" multiple hidden>
 </header>
@@ -34,10 +29,39 @@
 <main id="canvas">
   <div id="world"><div id="loops"></div><div id="items"></div><div id="ghost" hidden></div><div id="guide" hidden></div></div>
   <div id="head"></div>
-  <p id="hint"></p>
+  <div id="foot">
+    <p id="hint"></p>
+    <div id="editor" role="group" aria-label="Edit clip" hidden>
+      <div id="strip"><canvas></canvas><div id="section" title="Drag to use another part of the recording"><i class="l" title="Drag to choose where the clip starts"></i><i class="r" title="Drag to choose where the clip ends"></i></div></div>
+      <div id="knobs">
+        <button id="hear" title="Hear this clip on its own, at its recorded speed">Listen</button>
+        <label title="Seconds into the recording">Start <input id="from" type="number" step="0.01" min="0"></label>
+        <label title="Seconds into the recording">End <input id="to" type="number" step="0.01" min="0"></label>
+        <button id="looping" title="On: the clip repeats when you drag it longer. Off: it plays once.">Loop</button>
+        <label title="Double-click for 0 dB">Gain <input id="gain" type="range" step="0.1"><output id="db"></output></label>
+        <button id="normal" title="Set the gain so the loudest moment is at full level (N)">Normalize</button>
+      </div>
+    </div>
+    <span id="actions" hidden>
+      <button id="edit" title="Change start, end, looping and gain (E)">Edit</button>
+      <button id="cut" title="Cut at the playhead (S), or double-click a clip where you want the cut">Cut</button>
+      <button id="dup" title="Repeat right after (D)">Duplicate</button>
+      <button id="match" title="Follow the project tempo, or play as recorded (M)">Match tempo</button>
+      <button id="mute" title="Silence this clip (X)">Mute</button>
+      <span id="rhythm">
+        <label title="Play this clip several times, spread evenly (1 to 9, 0 for off)">Repeat <select id="hits"></select></label>
+        <span id="pattern"><label>in <select id="bars" aria-label="Pattern length"></select></label><button id="earlier" aria-label="Shift hits earlier" title="Shift the hits one step earlier">←</button><button id="later" aria-label="Shift hits later" title="Shift the hits one step later">→</button></span>
+      </span>
+      <button id="del" title="Remove (Delete)">Remove</button>
+    </span>
+  </div>
 </main>
 <section id="tray" aria-label="Clips"><div id="piles"></div></section>
 <div id="divider" role="separator" aria-orientation="horizontal" aria-label="Clip view height" tabindex="0"></div>
-<div id="empty"><p id="invite">Press space to record, or drop a recording here</p><div><button id="rec2">Record</button> <button id="open2">Open recording</button></div></div>
+<div id="empty">
+  <button id="rec2" aria-label="Record"><i></i></button>
+  <p id="invite"></p>
+  <p id="other">or drop a recording here <button id="open2">Open recording</button></p>
+</div>
 </body>
 </html>
